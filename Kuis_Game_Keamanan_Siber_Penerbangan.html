@@ -1,0 +1,2477 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="bauhaus">
+  <title>Misi Siber Bandara: Kuis Interaktif Bergaya Dino Run (20 Soal)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Bauhaus base) */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+      --surface-white: #ffffff;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Semantic & arcade flat solid tokens */
+      --positive: #15803d;
+      --on-positive: #ffffff;
+      --positive-surface: #dcfce7;
+      --error-surface: #fee2e2;
+      --warning: #9a7300;
+      --warning-surface: #fef3c7;
+      --pipe-green: #16a34a;
+      --pipe-highlight: #22c55e;
+      --sky-surface: #dbeafe;
+      --brick-brown: #9a4a24;
+      --skin-tone: #f7c59f;
+      --focus: #0055ff;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead */
+    .masthead {
+      border-top: var(--space-sm) solid var(--secondary);
+      border-bottom: var(--rule-heavy);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+    }
+
+    .lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    .masthead-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .btn-blue:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-green {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* Arcade HUD Strip */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .hud-tile {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .hud-tile.hud-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .hud-tile.hud-star {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .hud-tile.hud-star .hud-label,
+    .hud-tile.hud-star .hud-sub {
+      color: var(--on-tertiary);
+    }
+
+    .hud-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .hud-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .hud-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+
+    .hearts-row {
+      display: flex;
+      gap: var(--space-xs);
+      align-items: center;
+      margin-top: var(--space-xs);
+    }
+
+    /* World Map (5 Worlds x 4 Levels) */
+    .world-map-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .world-map-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-thick);
+    }
+
+    .world-map-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .world-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border: var(--border-medium);
+      display: inline-block;
+    }
+
+    .swatch-active { background: var(--primary-container); }
+    .swatch-correct { background: var(--positive); }
+    .swatch-wrong { background: var(--error); }
+    .swatch-todo { background: var(--surface-white); }
+
+    .worlds-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .world-group {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .world-group.is-current-world {
+      background: var(--surface-white);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .world-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .world-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 2px 6px;
+    }
+
+    .world-group.is-current-world .world-tag {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .world-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.25;
+      min-height: 2.5em;
+    }
+
+    .level-nodes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .level-node {
+      min-height: 44px;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .level-node:hover {
+      transform: translateY(-2px);
+      background: var(--surface-container-high);
+    }
+
+    .level-node.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+      transform: translate(-1px, -1px);
+    }
+
+    .level-node.is-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .level-node.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Main Arena Layout (Asymmetric 2:1) */
+    .arena-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .quiz-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-white);
+      overflow: hidden;
+    }
+
+    /* Dino Run Stage Banner */
+    .stage-banner {
+      background: var(--sky-surface);
+      border-bottom: var(--border-thick);
+      position: relative;
+      padding: var(--space-md) var(--space-lg) 0 var(--space-lg);
+      min-height: 148px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stage-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      z-index: 2;
+    }
+
+    .stage-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .stage-source-pill {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--surface-white);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .stage-svg-wrap {
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-top: var(--space-xs);
+    }
+
+    .stage-svg-wrap canvas {
+      width: 100%;
+      max-width: 640px;
+      aspect-ratio: 640 / 120;
+      display: block;
+    }
+
+    @keyframes dinoJump {
+      0% { transform: translateY(0); }
+      45% { transform: translateY(-22px); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes blockBump {
+      0% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes brickShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    @keyframes groundScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-80px); }
+    }
+
+    @keyframes cloudDrift {
+      from { transform: translateX(-120px); }
+      to { transform: translateX(700px); }
+    }
+
+    @keyframes bootStep {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes planeFly {
+      from { transform: translateX(-80px); }
+      to { transform: translateX(720px); }
+    }
+
+    @keyframes coinSpin {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.25); }
+    }
+
+    @keyframes coinPop {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-46px); opacity: 0; }
+    }
+
+    @keyframes blockPulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    .ground-scroll { animation: groundScroll 0.8s linear infinite; }
+    .cloud-a { animation: cloudDrift 26s linear infinite; }
+    .cloud-b { animation: cloudDrift 38s linear infinite; animation-delay: -16s; }
+    .plane-fly { animation: planeFly 14s linear infinite; }
+    .boot-l { animation: bootStep 0.4s ease-in-out infinite; }
+    .boot-r { animation: bootStep 0.4s ease-in-out infinite; animation-delay: -0.2s; }
+    .coin-spin { animation: coinSpin 0.9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .coin-pop { animation: coinPop 700ms var(--ease-out) forwards; }
+    .qblock-idle { animation: blockPulse 1.2s ease-in-out infinite; }
+
+    /* Login overlay */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 80px var(--space-md) var(--space-md);
+      background: rgba(20, 20, 40, 0.88);
+    }
+
+    .login-overlay[hidden] { display: none; }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface-white);
+      border: 4px solid var(--outline);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .login-card h2 { margin: 0; font-family: var(--font-headline); }
+
+    .login-card input {
+      font: inherit;
+      font-size: 1.1rem;
+      padding: 12px;
+      border: 3px solid var(--outline);
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .login-error { color: var(--error); min-height: 1.2em; margin: 0; }
+
+    .player-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 2px solid var(--outline);
+      background: var(--primary-container);
+      font-weight: 700;
+    }
+
+    .anim-jump { animation: dinoJump 380ms var(--ease-out); }
+    .anim-bump { animation: blockBump 280ms var(--ease-out); }
+    .anim-shake { animation: brickShake 260ms var(--ease-in-out); }
+
+    /* Question Body */
+    .question-body {
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .question-text {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--offset-shadow-sm);
+      cursor: pointer;
+      font-size: var(--body-size);
+      line-height: 1.45;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      transform: translate(-1px, -1px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      min-width: 54px;
+      height: 36px;
+      padding: 0 var(--space-xs);
+      white-space: nowrap;
+      border: var(--border-medium);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+      box-shadow: none;
+    }
+
+    .option-btn.is-correct .option-key {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-surface);
+      border-color: var(--error);
+      box-shadow: none;
+    }
+
+    .option-btn.is-wrong .option-key {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.65;
+      box-shadow: none;
+    }
+
+    .option-status {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Inline Feedback Box */
+    .feedback-panel {
+      border: var(--border-thick);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .feedback-panel.is-visible {
+      display: flex;
+    }
+
+    .feedback-panel.is-correct {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+    }
+
+    .feedback-panel.is-wrong {
+      background: var(--error-surface);
+      border-color: var(--error);
+    }
+
+    .feedback-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .feedback-panel.is-correct .feedback-title { color: var(--positive); }
+    .feedback-panel.is-wrong .feedback-title { color: var(--error); }
+
+    .feedback-text {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    .feedback-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Revive Banner */
+    .oneup-banner {
+      border: var(--border-thick);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .oneup-banner.is-visible { display: flex; }
+
+    /* Question Footer Nav */
+    .question-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--border-thick);
+    }
+
+    /* Sidebar */
+    .sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .panel-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .panel-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-md) 0;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-thick);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mastery-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .mastery-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .mastery-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mastery-track {
+      height: 14px;
+      border: var(--border-medium);
+      background: var(--surface-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mastery-fill {
+      height: 100%;
+      background: var(--positive);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .shortcut-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      font-size: var(--body-size);
+    }
+
+    .shortcut-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    kbd {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      border: var(--border-medium);
+      background: var(--surface-white);
+      padding: 2px 8px;
+      box-shadow: 2px 2px 0 var(--outline);
+    }
+
+    /* Victory / Flagpole Summary Screen */
+    .summary-section {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-white);
+      padding: var(--space-xl);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .summary-section.is-visible {
+      display: flex;
+    }
+
+    .summary-hero {
+      border-top: var(--space-sm) solid var(--positive);
+      padding-top: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+    }
+
+    .rank-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+      line-height: 1.08;
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+    }
+
+    .summary-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .review-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-lg);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .review-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+
+    .review-item {
+      border: var(--border-medium);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .review-item.is-correct { border-left: 6px solid var(--positive); }
+    .review-item.is-wrong { border-left: 6px solid var(--error); }
+
+    .review-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Footer Sources Note */
+    .sources-footer {
+      border-top: var(--rule-heavy);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Container query example */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 560px) {
+      .options-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 960px) {
+      .masthead { grid-template-columns: 1fr; }
+      .masthead-controls { justify-content: flex-start; }
+      .hud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .worlds-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .arena-layout { grid-template-columns: 1fr; }
+      .summary-hero { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .hud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+      .worlds-strip { grid-template-columns: 1fr; }
+      .question-body { padding: var(--space-md); }
+      .summary-section { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-overlay" id="login-overlay">
+    <form class="login-card" id="login-form" autocomplete="off">
+      <h2>Login Peserta</h2>
+      <p style="margin:0">Masukkan nama Anda untuk memulai misi. Progres dan hasil akhir dipantau instruktur secara langsung.</p>
+      <input type="text" id="login-name" maxlength="40" placeholder="Nama lengkap peserta" required>
+      <p class="login-error" id="login-error" role="alert"></p>
+      <button type="submit" class="btn btn-blue">Mulai Misi</button>
+    </form>
+  </div>
+  <div class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div>
+        <span class="kicker" id="kicker-text">5 Bahan Ajar • 5 Dunia • 20 Level Interaktif</span>
+        <h1 class="title">Misi Siber Bandara: <mark>Kuis Dino Run</mark></h1>
+        <p class="lede">
+          Uji penguasaan keamanan siber penerbangan dari pengenalan sistem siber-fisik bandara, NIST CSF 2.0 &amp; regulasi nasional, manajemen aset, kerawanan &amp; sumber ancaman, hingga deteksi Security Operation Center (SOC).
+        </p>
+      </div>
+      <div class="masthead-controls">
+        <span class="player-chip" id="player-chip"></span>
+        <button type="button" id="btn-sound" class="btn" onclick="toggleSound()">
+          Suara Retro: Nyala
+        </button>
+        <button type="button" id="btn-summary-toggle" class="btn btn-blue" onclick="toggleSummaryView()">
+          Papan Skor Akhir
+        </button>
+        <button type="button" id="btn-reset" class="btn" onclick="handleReset(this)">
+          Ulangi Misi
+        </button>
+      </div>
+    </header>
+
+    <!-- Arcade HUD -->
+    <section class="hud-grid" aria-label="Status Permainan">
+      <div class="hud-tile hud-highlight">
+        <div>
+          <span class="hud-label">Skor Misi</span>
+          <span class="hud-value" id="hud-score">00000</span>
+          <span class="hud-sub" id="hud-progress-text">0 / 20 Soal Selesai</span>
+        </div>
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="3" y="3" width="30" height="30" fill="var(--surface-white)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="18" y="25" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" fill="var(--on-surface)">?</text>
+        </svg>
+      </div>
+
+      <div class="hud-tile">
+        <div>
+          <span class="hud-label">Poin Siber</span>
+          <span class="hud-value" id="hud-coins">× 00</span>
+          <span class="hud-sub">Jawaban benar + bonus</span>
+        </div>
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="14" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="15" y="10" width="6" height="16" fill="var(--surface-white)" stroke="var(--outline)" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="hud-tile">
+        <div>
+          <span class="hud-label">Nyawa (Revive)</span>
+          <div class="hearts-row" id="hud-hearts" aria-label="Sisa nyawa"></div>
+          <span class="hud-sub" id="hud-oneup-count">Revive terpakai: 0x</span>
+        </div>
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <path d="M6 18 C6 8, 30 8, 30 18 Z" fill="var(--pipe-green)" stroke="var(--outline)" stroke-width="3"/>
+          <circle cx="13" cy="13" r="3" fill="var(--surface-white)"/>
+          <circle cx="23" cy="13" r="3" fill="var(--surface-white)"/>
+          <rect x="11" y="18" width="14" height="12" fill="var(--skin-tone)" stroke="var(--outline)" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <div class="hud-tile" id="hud-streak-tile">
+        <div>
+          <span class="hud-label">Kombo Beruntun</span>
+          <span class="hud-value" id="hud-streak">0x</span>
+          <span class="hud-sub" id="hud-streak-note">Jawab 3x benar untuk Turbo Dino</span>
+        </div>
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <polygon points="18,3 22,13 33,13 24,20 27,31 18,24 9,31 12,20 3,13 14,13" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 5-World Navigation Map -->
+    <section class="world-map-card" aria-label="Peta Level 5 Dunia">
+      <div class="world-map-header">
+        <h2 class="world-map-title" id="map-title">Peta Lintasan: Pilih Dunia &amp; Level (1-1 s.d. 5-4)</h2>
+        <div class="world-legend">
+          <span class="legend-item"><span class="legend-swatch swatch-active"></span> Aktif</span>
+          <span class="legend-item"><span class="legend-swatch swatch-correct"></span> Benar</span>
+          <span class="legend-item"><span class="legend-swatch swatch-wrong"></span> Salah</span>
+          <span class="legend-item"><span class="legend-swatch swatch-todo"></span> Belum</span>
+        </div>
+      </div>
+      <div class="worlds-strip" id="worlds-strip"></div>
+    </section>
+
+    <!-- Main Quiz Arena -->
+    <main id="quiz-arena" class="arena-layout">
+      <section class="quiz-card card-wrapper" aria-live="polite">
+        <!-- Dino Run Stage -->
+        <div class="stage-banner">
+          <div class="stage-top-meta">
+            <span class="stage-badge" id="stage-level-badge">WORLD 1-1 • LEVEL 1 / 20</span>
+            <span class="stage-source-pill" id="stage-source-pill">Bahan Ajar 1: Keamanan Cyber Penerbangan</span>
+          </div>
+          <div class="stage-svg-wrap">
+            <canvas id="dino-canvas" role="img" aria-label="Animasi dino berlari: melompat jika jawaban benar, menabrak jika salah"></canvas>
+          </div>
+        </div>
+
+        <!-- Question Body -->
+        <div class="question-body">
+          <div id="oneup-banner" class="oneup-banner" role="status">
+            <span>REVIVE! Nyawa habis — dino bangkit kembali dengan 3 hati agar misi tetap berlanjut!</span>
+            <button type="button" class="btn" onclick="dismissOneUp()">Siap Lanjut</button>
+          </div>
+
+          <h2 class="question-text" id="question-text">Memuat soal…</h2>
+
+          <div class="options-grid" id="options-grid" role="group" aria-label="Pilihan Jawaban"></div>
+
+          <div class="feedback-panel" id="feedback-panel">
+            <h3 class="feedback-title" id="feedback-title"></h3>
+            <p class="feedback-text" id="feedback-text"></p>
+            <span class="feedback-source" id="feedback-source"></span>
+          </div>
+
+          <div class="question-footer">
+            <button type="button" id="btn-prev" class="btn" onclick="prevQuestion()">
+              ← Soal Sebelumnya
+            </button>
+            <span class="hud-label" id="footer-level-counter">Soal 1 dari 20</span>
+            <button type="button" id="btn-next" class="btn btn-primary" onclick="nextQuestion()">
+              Soal Berikutnya →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sidebar: World Mastery & Controls -->
+      <aside class="sidebar-stack">
+        <div class="panel-card">
+          <h2 class="panel-heading" id="mastery-heading">Penguasaan 5 Bahan Ajar</h2>
+          <div class="mastery-list" id="mastery-list"></div>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="panel-heading">Kontrol &amp; Aturan Main</h2>
+          <ul class="shortcut-list">
+            <li><span>Pilih jawaban A–D</span> <kbd>1 – 4</kbd></li>
+            <li><span>Soal berikutnya</span> <kbd>Enter</kbd></li>
+            <li><span>Soal sebelumnya</span> <kbd>←</kbd></li>
+            <li><span>Jawaban benar</span> <strong>+100 Skor &amp; +1 Poin Siber</strong></li>
+            <li><span>Kombo ≥ 3x (Turbo Dino)</span> <strong>+50 Bonus &amp; +1 Poin Siber</strong></li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Flagpole Summary & Review View -->
+    <section id="summary-section" class="summary-section" aria-label="Ringkasan Hasil Misi">
+      <div class="summary-hero">
+        <div>
+          <span class="kicker" id="summary-kicker">MISI SELESAI • GARIS FINISH TERCAPAI</span>
+          <h2 class="rank-title" id="summary-rank">Memuat Peringkat…</h2>
+          <p class="lede" id="summary-verdict"></p>
+        </div>
+        <div class="summary-actions">
+          <button type="button" class="btn btn-primary" onclick="closeSummaryView()">
+            Kembali ke Peta Soal
+          </button>
+          <button type="button" class="btn btn-green" onclick="exportCsv()">
+            Unduh Hasil (.CSV)
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-stats-grid" id="summary-stats-grid"></div>
+
+      <div>
+        <h3 class="panel-heading">Rincian Penguasaan per Dunia</h3>
+        <div class="mastery-list" id="summary-mastery-list"></div>
+      </div>
+
+      <div class="review-controls">
+        <h3 class="panel-heading" id="review-heading" style="border:none; margin:0; padding:0;">Ulasan Pembahasan 20 Soal</h3>
+        <div class="filter-row">
+          <button type="button" class="btn filter-btn is-active" data-filter="all" onclick="setReviewFilter('all', this)">Semua (<span id="all-count">20</span>)</button>
+          <button type="button" class="btn filter-btn" data-filter="wrong" onclick="setReviewFilter('wrong', this)">Salah Saja</button>
+          <button type="button" class="btn filter-btn" data-filter="unanswered" onclick="setReviewFilter('unanswered', this)">Belum Dijawab</button>
+        </div>
+      </div>
+
+      <div class="review-list" id="review-list"></div>
+    </section>
+
+    <!-- Sources Attribution Footer -->
+    <footer class="sources-footer">
+      <strong>Sumber Materi Pembelajaran:</strong>
+      <span id="sources-text">1) 01 Bahan Ajar Keamanan Cyber Pada Penerbangan (Sub-CPMK 1) • 2) 02 Bahan Ajar NIST CSF 2.0 &amp; Regulasi Nasional (Sub-CPMK 2) • 3) 03 Bahan Ajar Manajemen Aset (Sub-CPMK 3) • 4) 04 Bahan Ajar Kerawanan dan Sumber Ancaman (Sub-CPMK 4) • 5) 05 Bahan Ajar Security Operation Center (Sub-CPMK 5).</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    let WORLDS = [
+      { id: 1, tag: `WORLD 1`, name: `Keamanan Siber Penerbangan`, source: `01 Bahan Ajar Keamanan Cyber Pada Penerbangan` },
+      { id: 2, tag: `WORLD 2`, name: `NIST CSF 2.0 & Regulasi`, source: `02 Bahan Ajar NIST CSF 2.0 & Regulasi Nasional` },
+      { id: 3, tag: `WORLD 3`, name: `Manajemen Aset Bandara`, source: `03 Bahan Ajar Manajemen Aset` },
+      { id: 4, tag: `WORLD 4`, name: `Kerawanan & Ancaman`, source: `04 Bahan Ajar Kerawanan dan Sumber Ancaman` },
+      { id: 5, tag: `WORLD 5`, name: `Security Operation Center`, source: `05 Bahan Ajar Security Operation Center` }
+    ];
+
+    let QUESTIONS = [
+      // WORLD 1: Keamanan Cyber Pada Penerbangan
+      {
+        id: 1, world: 1, code: `1-1`,
+        question: `Mengapa bandar udara dikategorikan sebagai sistem siber-fisik yang sangat sensitif terhadap serangan digital?`,
+        options: [
+          `Karena seluruh operasional seperti AODB, BHS, FIDS, dan Ground Ops bergantung pada data digital sehingga gangguan siber dapat memicu keterlambatan hingga risiko keselamatan.`,
+          `Karena bandar udara hanya menggunakan jaringan internet publik tanpa perangkat keras fisik di terminal.`,
+          `Karena serangan siber pada bandara selalu berdampak terbatas pada hilangnya arsip surat elektronik kantor saja.`,
+          `Karena sistem fisik bandara seperti penanganan bagasi sepenuhnya terpisah dari jaringan komputer operasional.`
+        ],
+        correct: 0,
+        explanation: `Bandar udara adalah sistem siber-fisik: proses operasional seperti AODB (Airport Operational Database), BHS (Baggage Handling System), FIDS (Flight Information Display System), dan jaringan Ground Ops bergantung pada data digital. Ketika diserang, dampaknya bukan sekadar kehilangan data, melainkan keterlambatan, kekacauan operasi, hingga risiko keselamatan.`
+      },
+      {
+        id: 2, world: 1, code: `1-2`,
+        question: `Dalam menjaga keamanan siber penerbangan melalui prinsip CIA Triad (Confidentiality, Integrity, Availability), mengapa ketiganya harus berjalan seimbang?`,
+        options: [
+          `Agar kecepatan Wi-Fi penumpang selalu lebih tinggi dibandingkan sistem kendali lalu lintas udara.`,
+          `Karena kerahasiaan data penumpang, keutuhan data operasional agar tidak diubah pihak tak berwenang, dan ketersediaan sistem 24/7 sama-sama krusial bagi keselamatan dan layanan.`,
+          `Karena aspek Confidentiality dapat menggantikan kebutuhan Availability saat terjadi gangguan listrik bandara.`,
+          `Karena CIA Triad hanya berfokus pada penguncian fisik ruang server tanpa mengatur ketersediaan layanan.`
+        ],
+        correct: 1,
+        explanation: `CIA Triad menuntut keseimbangan antara Confidentiality (melindungi data sensitif agar tidak bocor), Integrity (memastikan data operasional tidak dimodifikasi secara ilegal), dan Availability (menjaga sistem selalu tersedia saat dibutuhkan operasi bandara).`
+      },
+      {
+        id: 3, world: 1, code: `1-3`,
+        question: `Regulasi nasional Indonesia manakah yang secara khusus mewajibkan pelindungan data pribadi penumpang (baik data umum maupun spesifik) dalam sistem penerbangan?`,
+        options: [
+          `Peraturan Menteri Perhubungan tentang Tarif Jasa Kebandarudaraan`,
+          `Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi`,
+          `Peraturan Daerah tentang Retribusi Parkir Terminal Bandara`,
+          `Standar Operasional Prosedur Penjualan Tiket Promosi Maskapai`
+        ],
+        correct: 1,
+        explanation: `Bahan ajar Keamanan Siber pada Penerbangan menekankan bahwa data pribadi penumpang (data umum dan data spesifik) wajib dilindungi sesuai UU Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, termasuk melalui enkripsi data saat disimpan maupun dikirim.`
+      },
+      {
+        id: 4, world: 1, code: `1-4`,
+        question: `Ancaman siber di bandara datang dari berbagai arah seperti malware, phishing, insider, DDoS, rekayasa sosial, dan rantai pasok. Prinsip utama strategi Defense in Depth dalam menghadapi ancaman tersebut adalah…`,
+        options: [
+          `Mengandalkan satu perangkat firewall terkuat di gerbang internet tanpa perlu pengawasan internal.`,
+          `Menerapkan pertahanan berlapis mulai dari kebijakan organisasi hingga enkripsi data agar kegagalan satu lapis tidak langsung melumpuhkan sistem.`,
+          `Menghapus seluruh sistem digital dan kembali ke pencatatan kertas secara permanen di semua terminal.`,
+          `Memberikan akses administrator penuh kepada semua vendor eksternal agar perbaikan lebih cepat.`
+        ],
+        correct: 1,
+        explanation: `Defense in Depth (pertahanan berlapis) berarti tidak bergantung pada satu lapisan keamanan saja. Pengamanan diterapkan secara bertingkat dari kebijakan, jaringan, sistem, akses pengguna, hingga enkripsi data pribadi penumpang saat disimpan dan dikirim.`
+      },
+
+      // WORLD 2: NIST CSF 2.0 & Regulasi Nasional
+      {
+        id: 5, world: 2, code: `2-1`,
+        question: `Pada NIST Cybersecurity Framework (CSF) 2.0 yang bersifat sukarela dan fleksibel sebagai bahasa bersama, fungsi manakah yang melengkapi lima fungsi lainnya sebagai payung tata kelola?`,
+        options: [
+          `Encrypt`,
+          `Govern`,
+          `Audit`,
+          `Quarantine`
+        ],
+        correct: 1,
+        explanation: `NIST CSF 2.0 memetakan enam fungsi utama: Govern, Identify, Protect, Detect, Respond, dan Recover. Govern menjadi fungsi payung tata kelola yang mengarahkan manajemen risiko dan strategi organisasi di atas lima fungsi teknis-operasional.`
+      },
+      {
+        id: 6, world: 2, code: `2-2`,
+        question: `Dalam penggunaan CSF Profile (perbandingan kondisi Saat Ini vs. Target pada skala Tier 1–4), mengapa celah (gap) pada fungsi Identify dan Protect sering menjadi prioritas perbaikan awal?`,
+        options: [
+          `Karena fungsi Identify dan Protect merupakan fondasi bagi keberhasilan fungsi Detect, Respond, dan Recover.`,
+          `Karena fungsi Detect dan Recover tidak diperbolehkan dijalankan sebelum semua server berusia sepuluh tahun.`,
+          `Karena Tier 4 hanya berlaku untuk fungsi Identify dan tidak memiliki skala untuk fungsi lainnya.`,
+          `Karena CSF Profile melarang organisasi menyusun peta jalan perbaikan pada fungsi Respond.`
+        ],
+        correct: 0,
+        explanation: `CSF Profile membandingkan kondisi kapabilitas saat ini (skala 1–4 setara Tier) dengan target profil risiko organisasi. Selisihnya menjadi peta jalan perbaikan, dan celah pada Identify & Protect sering diprioritaskan lebih awal karena menjadi fondasi bagi fungsi lainnya.`
+      },
+      {
+        id: 7, world: 2, code: `2-3`,
+        question: `Ketika memetakan kerangka NIST CSF 2.0 ke regulasi nasional Indonesia, peraturan manakah yang secara khusus mengatur Pelindungan Infrastruktur Informasi Vital (IIV) termasuk sektor transportasi udara?`,
+        options: [
+          `Peraturan Presiden Nomor 82 Tahun 2022 tentang Pelindungan Infrastruktur Informasi Vital`,
+          `Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi`,
+          `Peraturan BSSN Nomor 10 Tahun 2020 tentang Tim Tanggap Insiden Siber`,
+          `Peraturan Pemerintah Nomor 71 Tahun 2019 tentang PSTE`
+        ],
+        correct: 0,
+        explanation: `Dalam pemetaan regulasi nasional ke fungsi NIST CSF 2.0, Perpres 82/2022 mengatur Pelindungan Infrastruktur Informasi Vital (IIV), sementara UU 27/2022 mengatur Pelindungan Data Pribadi, PP 71/2019 mengatur PSTE, Peraturan BSSN 8/2020 mengatur Sistem Pengamanan, dan Peraturan BSSN 10/2020 mengatur Tim Tanggap Insiden Siber.`
+      },
+      {
+        id: 8, world: 2, code: `2-4`,
+        question: `Merujuk pada kajian insiden siber bandara di Eropa ("Airports Under Cyberattack"), kelemahan utama pada aspek Govern & Identify serta Protect yang melumpuhkan operasional bandara adalah…`,
+        options: [
+          `Penggunaan terlalu banyak vendor lokal sekaligus dan larangan total terhadap prosedur manual.`,
+          `Manajemen risiko rantai pasok/vendor pihak ketiga yang tidak memadai serta ketergantungan pada satu vendor tanpa segmentasi cadangan (manual fallback).`,
+          `Kelebihan staf keamanan siber di setiap gerbang boarding tanpa adanya sistem tiket elektronik.`,
+          `Penerapan enkripsi ganda pada papan jadwal keberangkatan sehingga penumpang sulit membacanya.`
+        ],
+        correct: 1,
+        explanation: `Analisis kasus bandara Eropa menunjukkan celah Govern & Identify berupa manajemen risiko vendor pihak ketiga yang lemah, serta celah Protect berupa ketergantungan pada satu vendor tanpa segmentasi atau mekanisme manual fallback, yang berkaitan erat dengan Perpres 82/2022 dan Peraturan BSSN 10/2020.`
+      },
+
+      // WORLD 3: Manajemen Aset
+      {
+        id: 9, world: 3, code: `3-1`,
+        question: `Dalam kategori ID.AM (Asset Management) pada NIST CSF 2.0, komponen apa sajakah yang termasuk cakupan aset bandar udara yang harus diidentifikasi?`,
+        options: [
+          `Hanya perangkat keras fisik berharga mahal seperti mesin pemindai bagasi dan server utama.`,
+          `Perangkat keras, perangkat lunak, data, jaringan, serta manusia (pengguna dan operator).`,
+          `Hanya gedung terminal penumpang dan landasan pacu tanpa sistem informasi.`,
+          `Hanya aplikasi pihak ketiga yang terpasang di telepon genggam penumpang.`
+        ],
+        correct: 1,
+        explanation: `Prinsip manajemen aset adalah "tak bisa melindungi yang tak diketahui". Aset tidak hanya mencakup perangkat keras, tetapi juga perangkat lunak, data, jaringan, dan manusia yang mengoperasikannya.`
+      },
+      {
+        id: 10, world: 3, code: `3-2`,
+        question: `Bagaimana cara menentukan tingkat kekritisan suatu aset layanan operasi bandar udara agar sumber daya keamanan yang terbatas tepat sasaran?`,
+        options: [
+          `Berdasarkan harga beli perangkat yang paling mahal dalam anggaran pengadaan tahunan.`,
+          `Berdasarkan ukuran fisik perangkat dan tahun pembeliannya di gudang logistik.`,
+          `Berdasarkan dampak apabila aset tersebut terganggu terhadap tiga dimensi utama: operasional, keselamatan, dan data.`,
+          `Berdasarkan warna kabel jaringan dan lokasi lantai kantor tempat perangkat dipasang.`
+        ],
+        correct: 2,
+        explanation: `Kekritisan aset dinilai dari dampak gangguan, bukan harga perangkatnya. Tiga dimensi penilaian utama di bandar udara adalah dampak terhadap operasional penerbangan, keselamatan, dan keamanan data penumpang.`
+      },
+      {
+        id: 11, world: 3, code: `3-3`,
+        question: `Mengapa dependensi antarasistem harus dicatat di dalam Asset Register yang diperlakukan sebagai "dokumen hidup" (living document)?`,
+        options: [
+          `Karena satu aset pendukung yang lumpuh dapat melumpuhkan banyak aset kritis sekaligus, dan lingkungan sistem bandara terus berubah sehingga daftar tidak boleh dibuat sekali saja.`,
+          `Karena Asset Register hanya digunakan sebagai lampiran laporan keuangan akhir tahun tanpa perlu pembaruan.`,
+          `Karena ketergantungan sistem dapat dihapus secara otomatis apabila daftar dicetak di atas kertas.`,
+          `Karena pemilik aset tidak perlu mengetahui sistem lain yang terhubung dengan layanannya.`
+        ],
+        correct: 0,
+        explanation: `Dependensi memperbesar dampak gangguan: gangguan pada satu aset pendukung bisa menjalar melumpuhkan banyak aset kritis sekaligus. Karena itu, asset register harus menjadi dokumen hidup yang terus diperbarui mencakup klasifikasi, pemilik aset, dan dependensi utamanya.`
+      },
+      {
+        id: 12, world: 3, code: `3-4`,
+        question: `Pada serangan ransomware Rhysida terhadap Port of Seattle (operator Bandara Sea-Tac) tanggal 24 Agustus 2024, kondisi darurat operasional apa yang terpaksa dilakukan selama berhari-hari?`,
+        options: [
+          `Bandara membayar tebusan USD 6 juta dalam bitcoin pada hari pertama agar sistem kembali pulih.`,
+          `Petugas terpaksa menulis boarding pass dan label bagasi secara manual menjelang libur Labor Day karena kios check-in, FIDS, dan sistem bagasi lumpuh bersamaan.`,
+          `Hanya situs web informasi wisata yang terganggu sedangkan seluruh sistem check-in dan bagasi berjalan normal.`,
+          `Kelompok penyerang mengembalikan seluruh data karyawan secara sukarela tanpa meminta tebusan.`
+        ],
+        correct: 1,
+        explanation: `Serangan ransomware Rhysida melumpuhkan situs web, email, telepon, kios check-in, Wi-Fi, papan informasi penerbangan, dan sistem bagasi Sea-Tac secara bersamaan. Petugas harus menulis boarding pass dan label bagasi manual berhari-hari, sementara Port of Seattle menolak tuntutan tebusan USD 6 juta dalam bitcoin.`
+      },
+
+      // WORLD 4: Kerawanan dan Sumber Ancaman
+      {
+        id: 13, world: 4, code: `4-1`,
+        question: `Pada Langkah 1 (Identifikasi) siklus proteksi kerawanan di operasi bandar udara, tindakan manakah yang mencerminkan praktik pemantauan proaktif?`,
+        options: [
+          `Menunggu hingga sistem server AODB diretas terlebih dahulu sebelum memeriksa celah keamanannya.`,
+          `Menjalankan vulnerability scan terjadwal setiap bulan pada server AODB dan kios check-in, meninjau akun akses remote vendor, serta memantau informasi CVE dan otoritas BSSN.`,
+          `Menonaktifkan pembaruan sistem operasi selama dua tahun agar tampilan aplikasi tidak berubah.`,
+          `Membagikan kata sandi akun vendor secara terbuka di papan pengumuman ruang kendali.`
+        ],
+        correct: 1,
+        explanation: `Langkah 1 (Identifikasi) meliputi pemindaian kerawanan terjadwal pada sistem kritis (seperti server AODB dan kios check-in setiap bulan), audit konfigurasi dan tinjauan hak akses akun remote vendor, uji penetrasi, serta memantau advisori kerawanan dari vendor, CVE, dan BSSN.`
+      },
+      {
+        id: 14, world: 4, code: `4-2`,
+        question: `Berdasarkan contoh Vulnerability Register operasi bandara (KRW-02), celah pada akses remote vendor tanpa autentikasi multi-faktor (MFA) dinilai memiliki keparahan Kritis. Langkah proteksi apa yang harus diterapkan?`,
+        options: [
+          `Mengganti warna antarmuka login vendor tanpa mengubah mekanisme autentikasi.`,
+          `Mewajibkan autentikasi multi-faktor (MFA) dan membatasi hak akses akun pihak ketiga tersebut.`,
+          `Membuka semua port jaringan agar vendor lebih mudah masuk dari jaringan publik mana pun.`,
+          `Menghapus server AODB dari daftar aset kritis sehingga tidak masuk register kerawanan.`
+        ],
+        correct: 1,
+        explanation: `Pada Vulnerability Register KRW-02, akses remote vendor tanpa MFA memiliki ancaman penyalahgunaan akun pihak ketiga dengan keparahan Kritis. Langkah proteksi bakunya adalah mewajibkan MFA dan membatasi hak akses.`
+      },
+      {
+        id: 15, world: 4, code: `4-3`,
+        question: `Untuk kerawanan KRW-03 pada kios check-in yang memiliki akun default dan port terbuka (keparahan Sedang), tindakan proteksi apakah yang tepat diterapkan?`,
+        options: [
+          `Membiarkan akun default tetap aktif agar teknisi tidak perlu mengingat kata sandi baru.`,
+          `Melakukan hardening konfigurasi sistem dan menutup port jaringan yang tidak diperlukan.`,
+          `Menghubungkan kios check-in langsung ke basis data gaji karyawan tanpa pembatasan.`,
+          `Memasang stiker peringatan pada layar kios tanpa mengubah pengaturan perangkat lunak.`
+        ],
+        correct: 1,
+        explanation: `Karena kios check-in berhadapan langsung dengan pengguna publik dan pihak eksternal, keberadaan akun default dan port terbuka (KRW-03) harus ditangani dengan hardening sistem serta menutup port-port yang tidak dibutuhkan operasional.`
+      },
+      {
+        id: 16, world: 4, code: `4-4`,
+        question: `Setelah patch sistem operasi diterapkan pada server AODB (KRW-01), apa kewajiban tim pengamanan pada Langkah 4 (Verifikasi & Pantau)?`,
+        options: [
+          `Langsung menutup dokumen Vulnerability Register tanpa perlu pemeriksaan ulang.`,
+          `Menjalankan pemindaian ulang (rescan), mencatat hasilnya di register, meninjau log anomali seperti login di luar jam kerja, serta melaporkan celah yang belum tertutup ke pemilik aset.`,
+          `Menghapus seluruh catatan log server agar kapasitas penyimpanan tetap kosong.`,
+          `Menunggu laporan keluhan dari maskapai sebelum mengecek keberhasilan patch.`
+        ],
+        correct: 1,
+        explanation: `Langkah 4 (Verifikasi & Pantau) memastikan perbaikan benar-benar efektif: lakukan pemindaian ulang setelah patch dan catat di register, pantau log dan anomali (misalnya login di luar jam kerja yang terhubung ke SOC), serta tinjau berkala tiap ada perubahan sistem atau vendor baru.`
+      },
+
+      // WORLD 5: Security Operation Center (SOC)
+      {
+        id: 17, world: 5, code: `5-1`,
+        question: `Security Operation Center (SOC) bukanlah sekadar ruangan penuh layar monitor. Tiga pilar utama apakah yang membentuk kemampuan SOC?`,
+        options: [
+          `Perangkat keras mahal, pendingin ruangan, dan jaringan Wi-Fi tamu.`,
+          `Orang (people), proses (process), dan teknologi (technology) yang bekerja memantau, mendeteksi, menganalisis, dan meneruskan insiden untuk ditangani.`,
+          `Kebijakan kertas, kontrak vendor tunggal, dan kunci gembok pintu gerbang.`,
+          `Desain situs web publik, aplikasi pemesanan tiket, dan papan iklan terminal.`
+        ],
+        correct: 1,
+        explanation: `SOC adalah kemampuan yang menggabungkan tiga pilar: orang, proses, dan teknologi untuk memantau sistem elektronik secara terus-menerus, mendeteksi kejadian keamanan yang mencurigakan, menganalisisnya, dan meneruskannya untuk ditangani.`
+      },
+      {
+        id: 18, world: 5, code: `5-2`,
+        question: `Mengapa strategi keamanan siber bandar udara tidak boleh berhenti pada langkah pencegahan (Protect) saja tanpa kemampuan deteksi SOC (Detect)?`,
+        options: [
+          `Karena tanpa kemampuan mendeteksi, penyerang yang berhasil lolos dari lapisan pencegahan dapat tinggal di dalam sistem selama berbulan-bulan tanpa diketahui.`,
+          `Karena firewall hanya bekerja pada siang hari dan mati otomatis pada malam hari.`,
+          `Karena deteksi SOC menggantikan seluruh kebutuhan enkripsi dan manajemen patch.`,
+          `Karena regulasi melarang penggunaan perangkat lunak antivirus jika sudah ada SOC.`
+        ],
+        correct: 0,
+        explanation: `Prinsip utama bahan ajar SOC menegaskan: pelindungan tidak berhenti pada pencegahan. Tanpa kemampuan mendeteksi, penyerang yang lolos menembus pertahanan awal bisa menetap dan bergerak di jaringan selama berbulan-bulan tanpa terdeteksi.`
+      },
+      {
+        id: 19, world: 5, code: `5-3`,
+        question: `Berdasarkan Langkah 1 Deteksi ("Tidak bisa mendeteksi apa yang tidak terekam"), bagaimana pendekatan yang tepat saat mulai mengumpulkan log ke platform pemantauan SOC?`,
+        options: [
+          `Mengumpulkan log dari seluruh perangkat non-kritis terlebih dahulu sambil mengabaikan server inti.`,
+          `Memulai dari aset berstatus Kritis pada asset register—jangan semua sekaligus—agar log terkirim ke satu tempat terpusat dan dipantau terus-menerus termasuk di luar jam kerja.`,
+          `Menyimpan log secara terpisah di masing-masing komputer tanpa mengirimkannya ke platform terpusat.`,
+          `Hanya memeriksa log setiap enam bulan sekali saat jam kerja kantor.`
+        ],
+        correct: 1,
+        explanation: `Langkah 1 (Kumpulkan dan Pantau) menekankan prioritas: mulai dari aset Kritis pada asset register (jangan semua sekaligus) agar aset kritis menghasilkan log yang dikirim ke satu platform terpusat dan dipantau 24/7 termasuk di luar jam kerja.`
+      },
+      {
+        id: 20, world: 5, code: `5-4`,
+        question: `Dalam contoh implementasi Langkah 1 SOC pada operasi bandar udara, kombinasi sumber log kritis manakah yang dikirim ke platform pemantauan terpusat?`,
+        options: [
+          `Log lampu taman parkir terminal, mesin kopi ruang tunggu, dan televisi kantin pegawai.`,
+          `Log login server AODB, firewall gerbang jaringan, akun vendor akses jarak jauh, dan basis data penumpang.`,
+          `Hanya catatan absensi manual satpam gerbang masuk kendaraan pribadi.`,
+          `Riwayat pencarian browser publik pada perangkat pribadi penumpang di luar bandara.`
+        ],
+        correct: 1,
+        explanation: `Contoh implementasi Langkah 1 SOC di operasi bandar udara secara eksplisit mencakup pengiriman log login server AODB, firewall gerbang jaringan, akun vendor akses jarak jauh, dan basis data penumpang ke platform pemantauan terpusat.`
+      }
+    ];
+
+    // Instructor-supplied question bank (injected by Streamlit); falls back to the built-in bank.
+    if (window.__QUIZ_DATA__ && window.__QUIZ_DATA__.questions && window.__QUIZ_DATA__.questions.length) {
+      WORLDS = window.__QUIZ_DATA__.worlds;
+      QUESTIONS = window.__QUIZ_DATA__.questions;
+    }
+    const TOTAL_Q = QUESTIONS.length;
+    document.title = `Misi Siber Bandara: Kuis Interaktif (${TOTAL_Q} Soal)`;
+    (function applyDynamicText() {
+      const set = function(id, t) { const el = document.getElementById(id); if (el) el.textContent = t; };
+      const first = QUESTIONS[0].code, last = QUESTIONS[TOTAL_Q - 1].code;
+      set(`kicker-text`, `${WORLDS.length} Bahan Ajar • ${WORLDS.length} Dunia • ${TOTAL_Q} Level Interaktif`);
+      set(`map-title`, `Peta Lintasan: Pilih Dunia & Level (${first} s.d. ${last})`);
+      set(`mastery-heading`, `Penguasaan ${WORLDS.length} Bahan Ajar`);
+      set(`review-heading`, `Ulasan Pembahasan ${TOTAL_Q} Soal`);
+      set(`all-count`, String(TOTAL_Q));
+      if (window.__QUIZ_DATA__ && window.__QUIZ_DATA__.questions && window.__QUIZ_DATA__.questions.length) {
+        set(`sources-text`, WORLDS.map(function(w, i) { return `${i + 1}) ${w.source}`; }).join(` • `));
+      }
+      const strip = document.getElementById(`worlds-strip`);
+      if (strip && WORLDS.length !== 5) strip.style.gridTemplateColumns = `repeat(auto-fit, minmax(170px, 1fr))`;
+    })();
+
+    const LETTERS = [`A`, `B`, `C`, `D`];
+
+    const DEFAULT_STATE = {
+      currentIdx: 0,
+      answers: {}, // { [questionId]: { selected: number, isCorrect: boolean } }
+      score: 0,
+      coins: 0,
+      lives: 3,
+      oneUpUsed: 0,
+      streak: 0,
+      maxStreak: 0,
+      soundMuted: false,
+      showSummary: false,
+      reviewFilter: `all`,
+      showOneUpBanner: false,
+      playerName: ``,
+      sessionId: ``
+    };
+
+    let state = cloneState(DEFAULT_STATE);
+    let audioCtx = null;
+
+    function cloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    // Retro 8-bit Web Audio Synthesizer (no external audio URLs)
+    function playTone(freq, duration, type, delay) {
+      if (state.soundMuted) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const startAt = audioCtx.currentTime + (delay || 0);
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type || `square`;
+        osc.frequency.setValueAtTime(freq, startAt);
+        gain.gain.setValueAtTime(0.08, startAt);
+        gain.gain.exponentialRampToValueAtTime(0.001, startAt + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startAt);
+        osc.stop(startAt + duration);
+      } catch (e) {
+        // Ignore audio blocked errors
+      }
+    }
+
+    function playSoundCoin() {
+      playTone(987.77, 0.08, `square`, 0);
+      playTone(1318.51, 0.28, `square`, 0.08);
+    }
+
+    function playSoundWrong() {
+      playTone(220, 0.12, `sawtooth`, 0);
+      playTone(165, 0.22, `sawtooth`, 0.12);
+    }
+
+    function playSoundOneUp() {
+      const notes = [330, 392, 659, 523, 587, 784];
+      notes.forEach(function(n, idx) {
+        playTone(n, 0.09, `square`, idx * 0.08);
+      });
+    }
+
+    function playSoundWarp() {
+      playTone(523.25, 0.07, `triangle`, 0);
+      playTone(659.25, 0.09, `triangle`, 0.07);
+    }
+
+    function playSoundFlagpole() {
+      const notes = [392, 523, 659, 784, 1046];
+      notes.forEach(function(n, idx) {
+        playTone(n, 0.14, `square`, idx * 0.1);
+      });
+    }
+
+    // Live reporting to the monitor server (server.py). Silently skipped if unreachable.
+    function buildReport() {
+      const answered = Object.keys(state.answers).length;
+      const correct = Object.values(state.answers).filter(function(a) { return a.isCorrect; }).length;
+      return {
+        sessionId: state.sessionId,
+        name: state.playerName,
+        currentIdx: state.currentIdx,
+        total: QUESTIONS.length,
+        answered: answered,
+        correct: correct,
+        wrong: answered - correct,
+        score: state.score,
+        coins: state.coins,
+        lives: state.lives,
+        streak: state.streak,
+        maxStreak: state.maxStreak,
+        finished: answered >= QUESTIONS.length,
+        answers: QUESTIONS.map(function(q) {
+          const a = state.answers[q.id];
+          return { code: q.code, status: a ? (a.isCorrect ? `Benar` : `Salah`) : `Belum`, choice: a ? LETTERS[a.selected] : `-` };
+        })
+      };
+    }
+
+    function reportProgress() {
+      if (!state.playerName) return;
+      // Embedded in Streamlit: hand progress to the host component.
+      if (window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: `quiz-progress`, report: buildReport() }, `*`);
+        } catch (e) {}
+        return;
+      }
+      if (location.protocol === `file:`) return;
+      try {
+        fetch(`/api/progress`, {
+          method: `POST`,
+          headers: { 'Content-Type': `application/json` },
+          body: JSON.stringify(buildReport()),
+          keepalive: true
+        }).catch(function() {});
+      } catch (e) {
+        // Monitoring is optional
+      }
+    }
+
+    function newSessionId() {
+      return `s` + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function showLogin() {
+      const overlay = document.getElementById(`login-overlay`);
+      if (overlay) overlay.hidden = !!state.playerName;
+      const chip = document.getElementById(`player-chip`);
+      if (chip) chip.textContent = state.playerName ? `Peserta: ` + state.playerName : ``;
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById(`login-name`);
+      const err = document.getElementById(`login-error`);
+      const name = (input.value || ``).trim().replace(/\s+/g, ` `);
+      if (name.length < 2) {
+        err.textContent = `Nama minimal 2 karakter.`;
+        return;
+      }
+      err.textContent = ``;
+      state.playerName = name;
+      state.sessionId = newSessionId();
+      try { sessionStorage.setItem(`quizPlayerName`, name); } catch (err2) {}
+      playSoundWarp();
+      showLogin();
+      renderAll();
+      persistState();
+      reportProgress();
+    }
+
+    document.getElementById(`login-form`).addEventListener(`submit`, handleLogin);
+
+    async function persistState() {
+      reportProgress();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(state);
+        } catch (e) {
+          // Graceful fallback
+        }
+      }
+    }
+
+    // Chrome-dino style stage: dino runs; correct answer = jumps over cactus, wrong = crashes into it.
+    const DinoStage = (function() {
+      const W = 640, H = 120, GROUND = 104, SCALE = 2.5, DINO_X = 70;
+      const SPEED = 420, JUMP_T = 0.7, JUMP_H = 56, CACTUS_H = 36, SPAWN_X = 500;
+      const DEAD_MS = 1.8;
+      const BODY = [
+        `..........########..`,
+        `.........##########.`,
+        `.........##e#######.`,
+        `.........##########.`,
+        `.........##########.`,
+        `.........#####......`,
+        `.........########...`,
+        `#........#####......`,
+        `#.......######....#.`,
+        `##.....#######..##..`,
+        `###...##########.#..`,
+        `####.############...`,
+        `.#################..`,
+        `..################..`,
+        `...##############...`,
+        `.....############...`
+      ];
+      const LEGS = [
+        [`......####..####....`, `......####..####....`, `......###....###....`],
+        [`......####..####....`, `......####..........`, `......####..........`],
+        [`......####..####....`, `...........####.....`, `...........#####....`]
+      ];
+      const SPRITE_H = (BODY.length + 3) * SCALE;
+
+      let canvas = null, ctx = null, ink = `#535353`;
+      let raf = 0, last = 0, t = 0, scroll = 0;
+      let mode = `run`, deadTimer = 0, jumpDelay = -1, jumpT = -1;
+      let cactus = null, label = ``, labelTimer = 0, labelOk = true;
+      let reduced = false;
+      const clouds = [{ x: 90, y: 22, w: 46 }, { x: 330, y: 40, w: 38 }, { x: 560, y: 16, w: 52 }];
+      const pebbles = [];
+      for (let i = 0; i < 18; i++) pebbles.push({ x: (i * 37) % W, y: GROUND + 6 + (i * 7) % 8, w: 2 + (i % 3) * 2 });
+
+      function reset() {
+        mode = `run`; deadTimer = 0; jumpDelay = -1; jumpT = -1;
+        cactus = null; label = ``; labelTimer = 0;
+      }
+
+      function trigger(isCorrect) {
+        if (!canvas) return;
+        reset();
+        cactus = { x: SPAWN_X };
+        labelOk = isCorrect;
+        if (isCorrect) {
+          // Jump so the arc peaks exactly when the cactus passes under the dino.
+          const dinoHitCenter = DINO_X + 26;
+          const cactusHitCenter = SPAWN_X + 10;
+          jumpDelay = Math.max(0, (cactusHitCenter - dinoHitCenter) / SPEED - JUMP_T / 2);
+        }
+        if (reduced) { label = isCorrect ? `AMAN` : `GAME OVER`; labelTimer = 99; draw(); }
+      }
+
+      function jumpOffset() {
+        if (jumpT < 0) return 0;
+        const u = jumpT / JUMP_T;
+        return 4 * JUMP_H * u * (1 - u);
+      }
+
+      function update(dt) {
+        if (mode === `dead`) {
+          deadTimer += dt;
+          if (deadTimer > DEAD_MS) reset();
+          return;
+        }
+        t += dt;
+        scroll += SPEED * dt;
+        clouds.forEach(function(c) { c.x -= 30 * dt; if (c.x + c.w < 0) c.x = W + 20; });
+
+        if (jumpDelay >= 0) {
+          jumpDelay -= dt;
+          if (jumpDelay < 0) { jumpDelay = -1; jumpT = 0; }
+        }
+        if (jumpT >= 0) {
+          jumpT += dt;
+          if (jumpT >= JUMP_T) jumpT = -1;
+        }
+        if (labelTimer > 0) { labelTimer -= dt; if (labelTimer <= 0) label = ``; }
+
+        if (cactus) {
+          cactus.x -= SPEED * dt;
+          const dinoTop = GROUND - SPRITE_H - jumpOffset();
+          const hitL = DINO_X + 8, hitR = DINO_X + 44, hitBottom = dinoTop + SPRITE_H - 4;
+          const cL = cactus.x + 4, cR = cactus.x + 16, cTop = GROUND - CACTUS_H;
+          if (cR > hitL && cL < hitR && hitBottom > cTop) {
+            mode = `dead`; deadTimer = 0; label = `GAME OVER`; labelTimer = 99;
+            return;
+          }
+          if (cactus.x < -30) {
+            cactus = null;
+            if (labelOk) { label = `AMAN +100`; labelTimer = 1.2; }
+          }
+        }
+      }
+
+      function drawSprite(rows, ox, oy) {
+        for (let r = 0; r < rows.length; r++) {
+          const line = rows[r];
+          for (let c = 0; c < line.length; c++) {
+            const ch = line[c];
+            if (ch === `.`) continue;
+            ctx.fillStyle = ch === `e` ? `#ffffff` : ink;
+            ctx.fillRect(ox + c * SCALE, oy + r * SCALE, SCALE + 0.3, SCALE + 0.3);
+          }
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = `rgba(255,255,255,0.85)`;
+        clouds.forEach(function(c) {
+          ctx.fillRect(c.x, c.y, c.w, 8);
+          ctx.fillRect(c.x + 8, c.y - 6, c.w - 18, 6);
+        });
+
+        ctx.fillStyle = ink;
+        ctx.fillRect(0, GROUND, W, 2);
+        pebbles.forEach(function(p) {
+          let x = (p.x - scroll) % W;
+          if (x < 0) x += W;
+          ctx.fillRect(x, p.y, p.w, 2);
+        });
+
+        if (cactus) {
+          const x = cactus.x, g = GROUND;
+          ctx.fillStyle = ink;
+          ctx.fillRect(x + 7, g - CACTUS_H, 7, CACTUS_H);
+          ctx.fillRect(x, g - 20, 8, 4);
+          ctx.fillRect(x, g - 28, 4, 12);
+          ctx.fillRect(x + 13, g - 26, 7, 4);
+          ctx.fillRect(x + 16, g - 34, 4, 12);
+        }
+
+        const dinoTop = GROUND - SPRITE_H - jumpOffset();
+        const airborne = jumpT >= 0;
+        const legFrame = mode === `dead` || airborne ? 0 : (Math.floor(t * 10) % 2 === 0 ? 1 : 2);
+        drawSprite(BODY, DINO_X, dinoTop);
+        drawSprite(LEGS[legFrame], DINO_X, dinoTop + BODY.length * SCALE);
+        if (mode === `dead`) {
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 1.5;
+          const ex = DINO_X + 11 * SCALE, ey = dinoTop + 2 * SCALE;
+          ctx.beginPath();
+          ctx.moveTo(ex, ey); ctx.lineTo(ex + 5, ey + 5);
+          ctx.moveTo(ex + 5, ey); ctx.lineTo(ex, ey + 5);
+          ctx.stroke();
+        }
+
+        if (label) {
+          ctx.fillStyle = ink;
+          ctx.font = `700 16px "Space Grotesk", monospace`;
+          ctx.textAlign = `center`;
+          ctx.fillText(label, W / 2, 30);
+        }
+      }
+
+      function frame(ts) {
+        raf = requestAnimationFrame(frame);
+        const dt = Math.min(0.05, (ts - last) / 1000 || 0);
+        last = ts;
+        update(dt);
+        draw();
+      }
+
+      function init() {
+        canvas = document.getElementById(`dino-canvas`);
+        if (!canvas) return;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx = canvas.getContext(`2d`);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const css = getComputedStyle(document.documentElement).getPropertyValue(`--outline`).trim();
+        if (css && css.charAt(0) === `#`) ink = css;
+        reduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+        if (reduced) { draw(); return; }
+        raf = requestAnimationFrame(frame);
+      }
+
+      return { init: init, trigger: trigger };
+    })();
+
+    function triggerStageAnim(isCorrect) {
+      DinoStage.trigger(isCorrect);
+    }
+
+    function renderHUD() {
+      const scoreEl = document.getElementById(`hud-score`);
+      const coinsEl = document.getElementById(`hud-coins`);
+      const progressEl = document.getElementById(`hud-progress-text`);
+      const heartsEl = document.getElementById(`hud-hearts`);
+      const oneupEl = document.getElementById(`hud-oneup-count`);
+      const streakEl = document.getElementById(`hud-streak`);
+      const streakNoteEl = document.getElementById(`hud-streak-note`);
+      const streakTile = document.getElementById(`hud-streak-tile`);
+      const soundBtn = document.getElementById(`btn-sound`);
+
+      const answeredCount = Object.keys(state.answers).length;
+      if (scoreEl) scoreEl.textContent = String(state.score).padStart(5, `0`);
+      if (coinsEl) coinsEl.textContent = `× ` + String(state.coins).padStart(2, `0`);
+      if (progressEl) progressEl.textContent = `${answeredCount} / ${QUESTIONS.length} Soal Selesai`;
+      if (oneupEl) oneupEl.textContent = `Revive terpakai: ${state.oneUpUsed}x`;
+
+      if (heartsEl) {
+        let heartsHtml = ``;
+        for (let i = 0; i < 3; i++) {
+          const filled = i < state.lives;
+          const fillToken = filled ? `var(--secondary)` : `var(--surface-container-high)`;
+          heartsHtml += `<svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20 L3 11 C0 8 1 3 6 3 C9 3 11 5 12 7 C13 5 15 3 18 3 C23 3 24 8 21 11 Z" fill="${fillToken}" stroke="var(--outline)" stroke-width="2.2"/></svg>`;
+        }
+        heartsEl.innerHTML = heartsHtml;
+      }
+
+      if (streakEl) streakEl.textContent = `${state.streak}x`;
+      if (streakTile && streakNoteEl) {
+        if (state.streak >= 3) {
+          streakTile.classList.add(`hud-star`);
+          streakNoteEl.textContent = `TURBO DINO AKTIF! (+50 pts & +1 poin)`;
+        } else {
+          streakTile.classList.remove(`hud-star`);
+          streakNoteEl.textContent = `Jawab 3x benar untuk Turbo Dino`;
+        }
+      }
+
+      if (soundBtn) {
+        soundBtn.textContent = state.soundMuted ? `Suara Retro: Mati` : `Suara Retro: Nyala`;
+      }
+    }
+
+    function renderWorldMap() {
+      const container = document.getElementById(`worlds-strip`);
+      if (!container) return;
+      const currentQ = QUESTIONS[state.currentIdx];
+
+      let html = ``;
+      WORLDS.forEach(function(w) {
+        const wQuestions = QUESTIONS.filter(function(q) { return q.world === w.id; });
+        const isCurrentWorld = currentQ && currentQ.world === w.id;
+        let nodesHtml = ``;
+        wQuestions.forEach(function(q) {
+          const globalIdx = QUESTIONS.findIndex(function(item) { return item.id === q.id; });
+          const ans = state.answers[q.id];
+          let cls = `level-node`;
+          let mark = `?`;
+          if (ans) {
+            cls += ans.isCorrect ? ` is-correct` : ` is-wrong`;
+            mark = ans.isCorrect ? `★` : `×`;
+          }
+          if (globalIdx === state.currentIdx && !state.showSummary) {
+            cls += ` is-active`;
+          }
+          nodesHtml += `<button type="button" class="${cls}" onclick="goToQuestion(${globalIdx})" aria-label="Level ${q.code}"><span>${q.code}</span><span>${mark}</span></button>`;
+        });
+
+        html += `
+          <div class="world-group ${isCurrentWorld ? `is-current-world` : ``}">
+            <div class="world-group-head">
+              <span class="world-tag">${w.tag}</span>
+            </div>
+            <div class="world-name">${w.name}</div>
+            <div class="level-nodes">${nodesHtml}</div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderMasteryList(targetId) {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      let html = ``;
+      WORLDS.forEach(function(w) {
+        const wQs = QUESTIONS.filter(function(q) { return q.world === w.id; });
+        let correctCount = 0;
+        let answeredCount = 0;
+        wQs.forEach(function(q) {
+          const a = state.answers[q.id];
+          if (a) {
+            answeredCount++;
+            if (a.isCorrect) correctCount++;
+          }
+        });
+        const pct = Math.round((correctCount / wQs.length) * 100);
+        html += `
+          <div class="mastery-item">
+            <div class="mastery-meta">
+              <span>${w.tag}: ${w.name}</span>
+              <span>${correctCount}/${wQs.length} Benar (${answeredCount} dijawab)</span>
+            </div>
+            <div class="mastery-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+              <div class="mastery-fill" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+      el.innerHTML = html;
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIdx];
+      const world = WORLDS.find(function(w) { return w.id === q.world; });
+      const ans = state.answers[q.id];
+
+      const badge = document.getElementById(`stage-level-badge`);
+      const pill = document.getElementById(`stage-source-pill`);
+      const qText = document.getElementById(`question-text`);
+      const optGrid = document.getElementById(`options-grid`);
+      const fbPanel = document.getElementById(`feedback-panel`);
+      const fbTitle = document.getElementById(`feedback-title`);
+      const fbText = document.getElementById(`feedback-text`);
+      const fbSource = document.getElementById(`feedback-source`);
+      const counter = document.getElementById(`footer-level-counter`);
+      const btnPrev = document.getElementById(`btn-prev`);
+      const btnNext = document.getElementById(`btn-next`);
+      const oneupBanner = document.getElementById(`oneup-banner`);
+
+      if (badge) badge.textContent = `WORLD ${q.code} • LEVEL ${state.currentIdx + 1} / ${QUESTIONS.length}`;
+      if (pill && world) pill.textContent = world.source;
+      if (qText) qText.textContent = q.question;
+      if (counter) counter.textContent = `Soal ${state.currentIdx + 1} dari ${QUESTIONS.length}`;
+      if (btnPrev) btnPrev.disabled = state.currentIdx === 0;
+      if (btnNext) {
+        btnNext.textContent = state.currentIdx === QUESTIONS.length - 1
+          ? `🏁 Menuju Garis Finish`
+          : `Soal Berikutnya →`;
+      }
+      if (oneupBanner) {
+        if (state.showOneUpBanner) oneupBanner.classList.add(`is-visible`);
+        else oneupBanner.classList.remove(`is-visible`);
+      }
+
+      if (optGrid) {
+        let optHtml = ``;
+        q.options.forEach(function(optText, idx) {
+          let cls = `option-btn`;
+          let statusLabel = ``;
+          let disabledAttr = ``;
+
+          if (ans) {
+            disabledAttr = `disabled`;
+            if (idx === q.correct) {
+              cls += ` is-correct`;
+              statusLabel = `Benar`;
+            } else if (idx === ans.selected && !ans.isCorrect) {
+              cls += ` is-wrong`;
+              statusLabel = `Pilihanmu`;
+            } else {
+              cls += ` is-dimmed`;
+            }
+          }
+
+          optHtml += `
+            <button type="button" class="${cls}" ${disabledAttr} onclick="selectAnswer(${idx})">
+              <span class="option-key">${LETTERS[idx]} [${idx + 1}]</span>
+              <span>${optText}</span>
+              <span class="option-status">${statusLabel}</span>
+            </button>
+          `;
+        });
+        optGrid.innerHTML = optHtml;
+      }
+
+      if (fbPanel && fbTitle && fbText && fbSource) {
+        if (ans) {
+          fbPanel.classList.add(`is-visible`);
+          fbPanel.classList.remove(`is-correct`, `is-wrong`);
+          fbPanel.classList.add(ans.isCorrect ? `is-correct` : `is-wrong`);
+          fbTitle.textContent = ans.isCorrect
+            ? `TEPAT SEKALI! Dino melompat aman, poin bertambah!`
+            : `UPSS, DINO MENABRAK KAKTUS! Jawaban yang tepat adalah ${LETTERS[q.correct]}.`;
+          fbText.textContent = q.explanation;
+          fbSource.textContent = `Referensi Materi: ${world ? world.source : ``}`;
+        } else {
+          fbPanel.classList.remove(`is-visible`, `is-correct`, `is-wrong`);
+        }
+      }
+    }
+
+    function renderSummary() {
+      const summarySec = document.getElementById(`summary-section`);
+      const arena = document.getElementById(`quiz-arena`);
+      const toggleBtn = document.getElementById(`btn-summary-toggle`);
+      if (!summarySec || !arena) return;
+
+      if (!state.showSummary) {
+        summarySec.classList.remove(`is-visible`);
+        arena.style.display = `grid`;
+        if (toggleBtn) toggleBtn.textContent = `Papan Skor Akhir`;
+        return;
+      }
+
+      arena.style.display = `none`;
+      summarySec.classList.add(`is-visible`);
+      if (toggleBtn) toggleBtn.textContent = `Kembali ke Kuis`;
+
+      const answeredList = Object.values(state.answers);
+      const correctTotal = answeredList.filter(function(a) { return a.isCorrect; }).length;
+      const wrongTotal = answeredList.length - correctTotal;
+      const accuracy = answeredList.length > 0 ? Math.round((correctTotal / QUESTIONS.length) * 100) : 0;
+
+      let rank = `CADET BANDARA — Waktunya Ulangi Misi!`;
+      let verdict = `Selesaikan seluruh ${TOTAL_Q} soal dan pelajari kembali modul yang belum tepat agar pertahanan siber bandar udara semakin tangguh.`;
+      if (correctTotal >= 18) {
+        rank = `LEGENDARY CYBER DINO — CISO Bandar Udara!`;
+        verdict = `Luar biasa! Kamu menguasai penuh 5 bahan ajar mulai dari sistem siber-fisik, NIST CSF 2.0 & regulasi nasional, manajemen aset, kerawanan, hingga operasi SOC.`;
+      } else if (correctTotal >= 14) {
+        rank = `SUPER DEFENDER — Komandan SOC Bandara!`;
+        verdict = `Kinerja sangat solid! Sebagian besar konsep pertahanan berlapis dan kepatuhan regulasi telah dikuasai dengan baik.`;
+      } else if (correctTotal >= 10) {
+        rank = `ROOKIE AVIATION GUARD — Penjaga Terminal!`;
+        verdict = `Cukup baik sebagai langkah awal. Tinjau ulang pembahasan di bawah untuk memperkuat pemahaman manajemen aset dan proteksi kerawanan.`;
+      }
+
+      const rankEl = document.getElementById(`summary-rank`);
+      const verdictEl = document.getElementById(`summary-verdict`);
+      const statsGrid = document.getElementById(`summary-stats-grid`);
+
+      if (rankEl) rankEl.textContent = rank;
+      if (verdictEl) verdictEl.textContent = verdict;
+
+      if (statsGrid) {
+        statsGrid.innerHTML = `
+          <div class="hud-tile hud-highlight">
+            <div>
+              <span class="hud-label">Skor Akhir</span>
+              <span class="hud-value">${state.score}</span>
+              <span class="hud-sub">Akurasi ${accuracy}% (${correctTotal}/${TOTAL_Q})</span>
+            </div>
+          </div>
+          <div class="hud-tile">
+            <div>
+              <span class="hud-label">Total Poin Siber</span>
+              <span class="hud-value">× ${state.coins}</span>
+              <span class="hud-sub">Benar: ${correctTotal} • Salah: ${wrongTotal}</span>
+            </div>
+          </div>
+          <div class="hud-tile">
+            <div>
+              <span class="hud-label">Kombo Tertinggi</span>
+              <span class="hud-value">${state.maxStreak}x</span>
+              <span class="hud-sub">Revive dipakai: ${state.oneUpUsed}x</span>
+            </div>
+          </div>
+        `;
+      }
+
+      renderMasteryList(`summary-mastery-list`);
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const listEl = document.getElementById(`review-list`);
+      if (!listEl) return;
+
+      let filtered = QUESTIONS.slice();
+      if (state.reviewFilter === `wrong`) {
+        filtered = QUESTIONS.filter(function(q) {
+          const a = state.answers[q.id];
+          return a && !a.isCorrect;
+        });
+      } else if (state.reviewFilter === `unanswered`) {
+        filtered = QUESTIONS.filter(function(q) {
+          return !state.answers[q.id];
+        });
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="review-item"><p style="margin:0;">Tidak ada soal pada kategori filter ini. Pilih filter "Semua (${TOTAL_Q})" untuk melihat seluruh soal.</p></div>`;
+        return;
+      }
+
+      let html = ``;
+      filtered.forEach(function(q) {
+        const ans = state.answers[q.id];
+        const world = WORLDS.find(function(w) { return w.id === q.world; });
+        let cls = `review-item`;
+        let statusText = `Belum Dijawab`;
+        if (ans) {
+          cls += ans.isCorrect ? ` is-correct` : ` is-wrong`;
+          statusText = ans.isCorrect
+            ? `Benar (${LETTERS[ans.selected]})`
+            : `Salah (Pilih ${LETTERS[ans.selected]}, Benar ${LETTERS[q.correct]})`;
+        }
+
+        html += `
+          <article class="${cls}">
+            <div class="review-item-head">
+              <span>WORLD ${q.code} — ${world ? world.name : ``}</span>
+              <span>${statusText}</span>
+            </div>
+            <strong>${q.question}</strong>
+            <p style="margin:0; color:var(--on-surface-variant);"><strong>Jawaban Benar (${LETTERS[q.correct]}):</strong> ${q.options[q.correct]}</p>
+            <p style="margin:0;">${q.explanation}</p>
+          </article>
+        `;
+      });
+      listEl.innerHTML = html;
+    }
+
+    function renderAll() {
+      renderHUD();
+      renderWorldMap();
+      renderQuestion();
+      renderMasteryList(`mastery-list`);
+      renderSummary();
+    }
+
+    // Hoisted interactive handlers
+    function selectAnswer(optionIdx) {
+      const q = QUESTIONS[state.currentIdx];
+      if (!q || state.answers[q.id]) return;
+
+      const isCorrect = optionIdx === q.correct;
+      state.answers[q.id] = { selected: optionIdx, isCorrect: isCorrect };
+
+      if (isCorrect) {
+        state.streak += 1;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        const starBonus = state.streak >= 3 ? 50 : 0;
+        const coinBonus = state.streak >= 3 ? 2 : 1;
+        state.score += 100 + starBonus;
+        state.coins += coinBonus;
+        state.showOneUpBanner = false;
+        playSoundCoin();
+      } else {
+        state.streak = 0;
+        state.lives -= 1;
+        if (state.lives <= 0) {
+          state.lives = 3;
+          state.oneUpUsed += 1;
+          state.showOneUpBanner = true;
+          playSoundOneUp();
+        } else {
+          playSoundWrong();
+        }
+      }
+
+      renderAll();
+      triggerStageAnim(isCorrect);
+      persistState();
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      state.currentIdx = idx;
+      state.showSummary = false;
+      state.showOneUpBanner = false;
+      playSoundWarp();
+      renderAll();
+      persistState();
+    }
+
+    function prevQuestion() {
+      if (state.currentIdx > 0) {
+        goToQuestion(state.currentIdx - 1);
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIdx < QUESTIONS.length - 1) {
+        goToQuestion(state.currentIdx + 1);
+      } else {
+        state.showSummary = true;
+        playSoundFlagpole();
+        renderAll();
+        persistState();
+      }
+    }
+
+    function toggleSummaryView() {
+      state.showSummary = !state.showSummary;
+      if (state.showSummary) playSoundFlagpole();
+      else playSoundWarp();
+      renderAll();
+      persistState();
+    }
+
+    function closeSummaryView() {
+      state.showSummary = false;
+      playSoundWarp();
+      renderAll();
+      persistState();
+    }
+
+    function dismissOneUp() {
+      state.showOneUpBanner = false;
+      renderQuestion();
+      persistState();
+    }
+
+    function toggleSound() {
+      state.soundMuted = !state.soundMuted;
+      if (!state.soundMuted) playSoundCoin();
+      renderHUD();
+      persistState();
+    }
+
+    function setReviewFilter(filterType, btn) {
+      state.reviewFilter = filterType;
+      const btns = document.querySelectorAll(`.filter-btn`);
+      btns.forEach(function(b) { b.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+      renderReviewList();
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Lagi utk Reset`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Ulangi Misi`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Ulangi Misi`;
+      const keepSound = state.soundMuted;
+      const keepName = state.playerName;
+      state = cloneState(DEFAULT_STATE);
+      state.soundMuted = keepSound;
+      state.playerName = keepName;
+      state.sessionId = newSessionId();
+      playSoundWarp();
+      renderAll();
+      persistState();
+    }
+
+    function exportCsv() {
+      const rows = [[`Kode`, `Dunia`, `Pertanyaan`, `Pilihan Pengguna`, `Jawaban Benar`, `Status`]];
+      QUESTIONS.forEach(function(q) {
+        const ans = state.answers[q.id];
+        const w = WORLDS.find(function(item) { return item.id === q.world; });
+        const userChoice = ans ? LETTERS[ans.selected] : `-`;
+        const status = ans ? (ans.isCorrect ? `Benar` : `Salah`) : `Belum Dijawab`;
+        rows.push([
+          q.code,
+          w ? w.name : ``,
+          q.question.replace(/"/g, `""`),
+          userChoice,
+          LETTERS[q.correct],
+          status
+        ]);
+      });
+      const csvString = rows.map(function(r) {
+        return r.map(function(cell) { return `"${cell}"`; }).join(`,`);
+      }).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvString,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `hasil-kuis-dino-keamanan-penerbangan.csv`
+        });
+      }
+    }
+
+    document.addEventListener(`keydown`, function(e) {
+      if (!state.playerName || state.showSummary) return;
+      if (e.key >= `1` && e.key <= `4`) {
+        selectAnswer(Number(e.key) - 1);
+      } else if (e.key === `Enter` || e.key === `ArrowRight`) {
+        const q = QUESTIONS[state.currentIdx];
+        if (state.answers[q.id] || e.key === `ArrowRight`) {
+          nextQuestion();
+        }
+      } else if (e.key === `ArrowLeft`) {
+        prevQuestion();
+      }
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            state = Object.assign(cloneState(DEFAULT_STATE), saved);
+            if (!state.answers || typeof state.answers !== `object`) state.answers = {};
+          }
+        } catch (e) {
+          // Use default state
+        }
+      }
+
+      if (!state.playerName) {
+        try { state.playerName = sessionStorage.getItem(`quizPlayerName`) || ``; } catch (e) {}
+      }
+      showLogin();
+      renderAll();
+      reportProgress();
+      setInterval(reportProgress, 15000);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    // Tell the Streamlit host how tall the game is so the iframe fits without inner scrollbars.
+    if (window.parent !== window) {
+      const sendHeight = function() {
+        window.parent.postMessage({ type: `quiz-height`, height: document.documentElement.scrollHeight }, `*`);
+      };
+      new ResizeObserver(sendHeight).observe(document.body);
+      sendHeight();
+    }
+
+    DinoStage.init();
+    initApp();
+  </script>
+</body>
+</html>
