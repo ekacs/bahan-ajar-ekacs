@@ -23,6 +23,10 @@ def save_report(report: dict) -> None:
     with s["lock"]:
         old = s["data"].get(sid, {})
         rec["started"] = old.get("started", rec["updated"])
+        if rec.get("finished"):
+            rec["finished_at"] = old.get("finished_at") or rec["updated"]
+        else:
+            rec.pop("finished_at", None)
         s["data"][sid] = rec
 
 

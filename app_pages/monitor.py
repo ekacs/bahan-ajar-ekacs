@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, timezone
 import io
 import time
 
@@ -5,6 +6,25 @@ import pandas as pd
 import streamlit as st
 
 import store
+
+_WIB = timezone(timedelta(hours=7))
+
+
+def _fmt_clock(ts: float | None) -> str:
+    if not ts:
+        return "-"
+    return datetime.fromtimestamp(ts, tz=_WIB).strftime("%H:%M:%S")
+
+
+def _fmt_duration(seconds: float) -> str:
+    total = max(0, int(seconds))
+    h, rem = divmod(total, 3600)
+    m, s = divmod(rem, 60)
+    if h:
+        return f"{h}j {m:02d}m {s:02d}d"
+    if m:
+        return f"{m}m {s:02d}d"
+    return f"{s} dtk"
 
 st.title("Monitor kuis keamanan siber penerbangan")
 
@@ -82,14 +102,22 @@ def dashboard():
         return
     now = time.time()
     rows = []
+    done_durations = []
     for rec in data.values():
         total = rec.get("total", 20)
+        started = rec.get("started", rec["updated"])
+        finished_at = rec.get("finished_at") if rec.get("finished") else None
         if rec.get("finished"):
             status = "Selesai"
+            end_ts = finished_at or rec["updated"]
+            dur_sec = max(0.0, end_ts - started)
+            done_durations.append(dur_sec)
         elif now - rec["updated"] < active_window:
             status = "Bermain"
+            dur_sec = max(0.0, now - started)
         else:
             status = "Tidak aktif"
+            dur_sec = max(0.0, rec["updated"] - started)
         rows.append({
             "Peserta": rec["name"],
             "Status": status,
@@ -102,7 +130,10 @@ def dashboard():
             "Koin": rec.get("coins", 0),
             "Nyawa": rec.get("lives", 0),
             "Streak maks": rec.get("maxStreak", 0),
-            "Update terakhir": time.strftime("%H:%M:%S", time.localtime(rec["updated"])),
+            "Mulai": _fmt_clock(started),
+            "Selesai": _fmt_clock(finished_at or rec["updated"]) if rec.get("finished") else "-",
+            "Lama waktu": _fmt_duration(dur_sec),
+            "Update terakhir": _fmt_clock(rec["updated"]),
         })
     df = pd.DataFrame(rows).sort_values(["Skor", "Benar"], ascending=False)
 
@@ -112,6 +143,8 @@ def dashboard():
         st.metric("Sedang bermain", int((df["Status"] == "Bermain").sum()), border=True)
         st.metric("Selesai", len(done), border=True)
         st.metric("Rata-rata nilai selesai", f"{done['Nilai (%)'].mean():.0f}%" if len(done) else "-", border=True)
+        avg_dur = _fmt_duration(sum(done_durations) / len(done_durations)) if done_durations else "-"
+        st.metric("Rata-rata durasi", avg_dur, border=True)
 
     st.subheader("Papan peringkat dan progres live")
     st.dataframe(

@@ -1114,7 +1114,8 @@
         </p>
       </div>
       <div class="masthead-controls">
-        <span class="player-chip" id="player-chip"></span>
+        <span class="player-chip" id="player-chip" hidden></span>
+        <span class="player-chip" id="timer-chip" hidden></span>
         <button type="button" id="btn-sound" class="btn" onclick="toggleSound()">
           Suara Retro: Nyala
         </button>
@@ -1250,6 +1251,7 @@
             <li><span>Soal berikutnya</span> <kbd>Enter</kbd></li>
             <li><span>Soal sebelumnya</span> <kbd>←</kbd></li>
             <li><span>Jawaban benar</span> <strong>+100 Skor &amp; +1 Poin Siber</strong></li>
+            <li><span>Jawaban salah</span> <strong>-50 Skor &amp; -1 Nyawa</strong></li>
             <li><span>Kombo ≥ 3x (Turbo Dino)</span> <strong>+50 Bonus &amp; +1 Poin Siber</strong></li>
           </ul>
         </div>
@@ -1585,6 +1587,7 @@
     })();
 
     const LETTERS = [`A`, `B`, `C`, `D`];
+    const WRONG_PENALTY = 50;
 
     const DEFAULT_STATE = {
       currentIdx: 0,
@@ -1600,7 +1603,9 @@
       reviewFilter: `all`,
       showOneUpBanner: false,
       playerName: ``,
-      sessionId: ``
+      sessionId: ``,
+      startedAt: 0,
+      finishedAt: 0
     };
 
     let state = cloneState(DEFAULT_STATE);
@@ -1664,6 +1669,48 @@
       });
     }
 
+    function formatClockTime(ms) {
+      if (!ms) return `-`;
+      const d = new Date(ms);
+      const pad = function(n) { return String(n).padStart(2, `0`); };
+      return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function formatDuration(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const pad = function(n) { return String(n).padStart(2, `0`); };
+      if (h > 0) return `${h}j ${pad(m)}m ${pad(s)}d`;
+      if (m > 0) return `${m}m ${pad(s)}d`;
+      return `${s} dtk`;
+    }
+
+    function getElapsedMs() {
+      if (!state.startedAt) return 0;
+      const end = state.finishedAt || Date.now();
+      return Math.max(0, end - state.startedAt);
+    }
+
+    function renderTimerChip() {
+      const timerChip = document.getElementById(`timer-chip`);
+      if (!timerChip) return;
+      if (!state.playerName || !state.startedAt) {
+        timerChip.hidden = true;
+        timerChip.textContent = ``;
+        return;
+      }
+      timerChip.hidden = false;
+      const startStr = formatClockTime(state.startedAt);
+      const durStr = formatDuration(getElapsedMs());
+      if (state.finishedAt) {
+        timerChip.textContent = `Mulai ${startStr} • Selesai ${formatClockTime(state.finishedAt)} (${durStr})`;
+      } else {
+        timerChip.textContent = `Mulai ${startStr} • Lama ${durStr}`;
+      }
+    }
+
     // Live reporting to the monitor server (server.py). Silently skipped if unreachable.
     function buildReport() {
       const answered = Object.keys(state.answers).length;
@@ -1681,6 +1728,8 @@
         lives: state.lives,
         streak: state.streak,
         maxStreak: state.maxStreak,
+        startedAt: state.startedAt || 0,
+        finishedAt: state.finishedAt || 0,
         finished: answered >= QUESTIONS.length,
         answers: QUESTIONS.map(function(q) {
           const a = state.answers[q.id];
@@ -1719,7 +1768,11 @@
       const overlay = document.getElementById(`login-overlay`);
       if (overlay) overlay.hidden = !!state.playerName;
       const chip = document.getElementById(`player-chip`);
-      if (chip) chip.textContent = state.playerName ? `Peserta: ` + state.playerName : ``;
+      if (chip) {
+        chip.hidden = !state.playerName;
+        chip.textContent = state.playerName ? `Peserta: ` + state.playerName : ``;
+      }
+      renderTimerChip();
     }
 
     function handleLogin(e) {
@@ -1734,6 +1787,8 @@
       err.textContent = ``;
       state.playerName = name;
       state.sessionId = newSessionId();
+      state.startedAt = Date.now();
+      state.finishedAt = 0;
       try { sessionStorage.setItem(`quizPlayerName`, name); } catch (err2) {}
       playSoundWarp();
       showLogin();
@@ -1845,7 +1900,7 @@
           const hitL = DINO_X + 8, hitR = DINO_X + 44, hitBottom = dinoTop + SPRITE_H - 4;
           const cL = cactus.x + 4, cR = cactus.x + 16, cTop = GROUND - CACTUS_H;
           if (cR > hitL && cL < hitR && hitBottom > cTop) {
-            mode = `dead`; deadTimer = 0; label = `GAME OVER`; labelTimer = 99;
+            mode = `dead`; deadTimer = 0; label = `GAME OVER (-${WRONG_PENALTY})`; labelTimer = 99;
             return;
           }
           if (cactus.x < -30) {
@@ -1958,7 +2013,7 @@
       const soundBtn = document.getElementById(`btn-sound`);
 
       const answeredCount = Object.keys(state.answers).length;
-      if (scoreEl) scoreEl.textContent = String(state.score).padStart(5, `0`);
+      if (scoreEl) scoreEl.textContent = String(Math.max(0, state.score)).padStart(5, `0`);
       if (coinsEl) coinsEl.textContent = `× ` + String(state.coins).padStart(2, `0`);
       if (progressEl) progressEl.textContent = `${answeredCount} / ${QUESTIONS.length} Soal Selesai`;
       if (oneupEl) oneupEl.textContent = `Revive terpakai: ${state.oneUpUsed}x`;
@@ -2129,7 +2184,7 @@
           fbPanel.classList.add(ans.isCorrect ? `is-correct` : `is-wrong`);
           fbTitle.textContent = ans.isCorrect
             ? `TEPAT SEKALI! Dino melompat aman, poin bertambah!`
-            : `UPSS, DINO MENABRAK KAKTUS! Jawaban yang tepat adalah ${LETTERS[q.correct]}.`;
+            : `UPSS, DINO MENABRAK KAKTUS! Skor -${WRONG_PENALTY}. Jawaban yang tepat adalah ${LETTERS[q.correct]}.`;
           fbText.textContent = q.explanation;
           fbSource.textContent = `Referensi Materi: ${world ? world.source : ``}`;
         } else {
@@ -2181,6 +2236,9 @@
       if (verdictEl) verdictEl.textContent = verdict;
 
       if (statsGrid) {
+        const startClock = formatClockTime(state.startedAt);
+        const finishClock = state.finishedAt ? formatClockTime(state.finishedAt) : `Belum selesai`;
+        const elapsedText = state.startedAt ? formatDuration(getElapsedMs()) : `-`;
         statsGrid.innerHTML = `
           <div class="hud-tile hud-highlight">
             <div>
@@ -2201,6 +2259,13 @@
               <span class="hud-label">Kombo Tertinggi</span>
               <span class="hud-value">${state.maxStreak}x</span>
               <span class="hud-sub">Revive dipakai: ${state.oneUpUsed}x</span>
+            </div>
+          </div>
+          <div class="hud-tile">
+            <div>
+              <span class="hud-label">Lama Waktu</span>
+              <span class="hud-value">${elapsedText}</span>
+              <span class="hud-sub">Mulai ${startClock} • Selesai ${finishClock}</span>
             </div>
           </div>
         `;
@@ -2260,6 +2325,7 @@
     }
 
     function renderAll() {
+      renderTimerChip();
       renderHUD();
       renderWorldMap();
       renderQuestion();
@@ -2274,6 +2340,10 @@
 
       const isCorrect = optionIdx === q.correct;
       state.answers[q.id] = { selected: optionIdx, isCorrect: isCorrect };
+      if (!state.startedAt) state.startedAt = Date.now();
+      if (Object.keys(state.answers).length >= QUESTIONS.length && !state.finishedAt) {
+        state.finishedAt = Date.now();
+      }
 
       if (isCorrect) {
         state.streak += 1;
@@ -2286,6 +2356,7 @@
         playSoundCoin();
       } else {
         state.streak = 0;
+        state.score = Math.max(0, state.score - WRONG_PENALTY);
         state.lives -= 1;
         if (state.lives <= 0) {
           state.lives = 3;
@@ -2386,6 +2457,8 @@
       state.soundMuted = keepSound;
       state.playerName = keepName;
       state.sessionId = newSessionId();
+      state.startedAt = Date.now();
+      state.finishedAt = 0;
       playSoundWarp();
       renderAll();
       persistState();
@@ -2451,9 +2524,16 @@
       if (!state.playerName) {
         try { state.playerName = sessionStorage.getItem(`quizPlayerName`) || ``; } catch (e) {}
       }
+      if (state.playerName && !state.startedAt) {
+        state.startedAt = Date.now();
+      }
+      if (Object.keys(state.answers).length >= QUESTIONS.length && !state.finishedAt) {
+        state.finishedAt = Date.now();
+      }
       showLogin();
       renderAll();
       reportProgress();
+      setInterval(renderTimerChip, 1000);
       setInterval(reportProgress, 15000);
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
